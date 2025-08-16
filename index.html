@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>เครื่องคิดเลข</title>
+    <style>
+        body {
+            background: #f5f6fa;
+            font-family: 'Segoe UI', sans-serif;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+        }
+        .calculator {
+            background: #fff;
+            padding: 2rem;
+            border-radius: 16px;
+            box-shadow: 0 4px 24px rgba(0,0,0,0.08);
+            width: 320px;
+        }
+        .display {
+            background: #f1f2f6;
+            border-radius: 8px;
+            padding: 1rem;
+            font-size: 2rem;
+            text-align: right;
+            margin-bottom: 1rem;
+            min-height: 2.5rem;
+            overflow-x: auto;
+        }
+        .buttons {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 0.75rem;
+        }
+        button {
+            padding: 1rem;
+            font-size: 1.2rem;
+            border: none;
+            border-radius: 8px;
+            background: #dfe4ea;
+            cursor: pointer;
+            transition: background 0.2s;
+        }
+        button:active {
+            background: #a4b0be;
+        }
+        .operator {
+            background: #70a1ff;
+            color: #fff;
+        }
+        .equal {
+            background: #2ed573;
+            color: #fff;
+            grid-column: span 2;
+        }
+        .clear {
+            background: #ff4757;
+            color: #fff;
+        }
+    </style>
+</head>
+<body>
+    <div class="calculator">
+        <div class="display" id="display">0</div>
+        <div class="buttons">
+            <button class="clear" onclick="clearDisplay()">C</button>
+            <button onclick="input('%')">%</button>
+            <button onclick="input('/')">÷</button>
+            <button onclick="input('*')" class="operator">×</button>
+            <button onclick="input('7')">7</button>
+            <button onclick="input('8')">8</button>
+            <button onclick="input('9')">9</button>
+            <button onclick="input('-')" class="operator">−</button>
+            <button onclick="input('4')">4</button>
+            <button onclick="input('5')">5</button>
+            <button onclick="input('6')">6</button>
+            <button onclick="input('+')" class="operator">+</button>
+            <button onclick="input('1')">1</button>
+            <button onclick="input('2')">2</button>
+            <button onclick="input('3')">3</button>
+            <button onclick="input('.')">.</button>
+            <button onclick="input('0')" style="grid-column: span 2;">0</button>
+            <button class="equal" onclick="calculate()">=</button>
+        </div>
+    </div>
+    <script>
+        let display = document.getElementById('display');
+        let current = '';
+        let resetNext = false;
+
+        function input(val) {
+            if (resetNext) {
+                current = '';
+                resetNext = false;
+            }
+            if (current === '0' && val !== '.') {
+                current = '';
+            }
+            current += val;
+            display.textContent = current;
+        }
+
+        function clearDisplay() {
+            current = '';
+            display.textContent = '0';
+        }
+
+        function calculate() {
+            try {
+                let result = eval(current.replace(/÷/g, '/').replace(/×/g, '*'));
+                display.textContent = result;
+                current = result.toString();
+                resetNext = true;
+            } catch {
+                display.textContent = 'Error';
+                current = '';
+                resetNext = true;
+            }
+        }
+    </script>
+</body>
+</html>
